@@ -1,4 +1,4 @@
 # ESP32-C3 Super Mini Wi-Fi (ESP-Hosted, module esp32_spi, device driver esp_spi): its PCB antenna is badly tuned and it fails to
-# associate at the default 20 dBm. Limit TX power when the interface appears. 850 = 8.5 dBm (mBm);
+# associate at the default 20 dBm. Limit TX power when the interface appears. 1300 = 13 dBm (mBm); sweep 2026-12-02: 8-15 dBm fine, 17 uploads collapse, 20 fails to associate;
 # raise or delete this file to change it. Added 2026-12-02.
-ACTION=="add", SUBSYSTEM=="net", DRIVERS=="esp_spi", RUN+="/usr/sbin/iw dev %k set txpower limit 850"
+ACTION=="add", SUBSYSTEM=="net", DRIVERS=="esp_spi", RUN+="/usr/sbin/iw dev %k set txpower limit 1300"

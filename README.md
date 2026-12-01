@@ -9,8 +9,9 @@ driver. A 1.5" SSD1351 OLED keeps working on the same SPI bus.
 ![Wiring](diagrams/wiring-p2p.png)
 
 Status: working since 2026-12-02 on a Pi Zero W (Raspberry Pi OS Trixie Lite
-32-bit, kernel 6.18.60+rpt-rpi-v6). About 10 ms to the router and
-~0.66 MB/s (~5 Mbit/s) at a 10 MHz SPI clock; it comes up on its own at boot.
+32-bit, kernel 6.18.60+rpt-rpi-v6). About 10 ms to the router; on the LAN
+~0.9 MB/s down and ~0.8 MB/s up (~7 Mbit/s) at a 20 MHz SPI clock and 13 dBm
+transmit power. It comes up on its own at boot.
 
 ## Why
 
@@ -23,8 +24,8 @@ ESP32-C3 board gives it Wi-Fi again without giving up the single USB port.
 | Path | What |
 |---|---|
 | `driver/` | ESP-Hosted-Linux host driver source, **unmodified**, from esp-hosted-linux commit `ae48e1d` (2026-11-28), plus `dkms.conf` so it rebuilds on kernel updates |
-| `overlay/esp32-spi-ce1.dts` | Device-tree overlay: ESP on SPI0 **CE1**, Handshake GPIO22, Data Ready **GPIO23**, no reset line, 10 MHz cap |
-| `udev/90-esp32c3-txpower.rules` | Limits the C3's transmit power to 8.5 dBm (see *Known issues*) |
+| `overlay/esp32-spi-ce1.dts` | Device-tree overlay: ESP on SPI0 **CE1**, Handshake GPIO22, Data Ready **GPIO23**, no reset line, 10 MHz cap (raise with `max_frequency=`) |
+| `udev/90-esp32c3-txpower.rules` | Limits the C3's transmit power to 13 dBm (see *Known issues*) |
 | `firmware/BUILD.md` | How to build and flash the ESP32-C3 firmware |
 | `diagrams/` | Wiring diagrams (PNG + SVG) and the scripts that draw them |
 
@@ -87,7 +88,7 @@ kernels (the matching `linux-headers` must be installed).
 dtc -@ -I dts -O dtb -o esp32-spi-ce1.dtbo overlay/esp32-spi-ce1.dts
 sudo install -m644 esp32-spi-ce1.dtbo /boot/firmware/overlays/
 sudo cp /boot/firmware/config.txt /boot/firmware/config.txt.bak
-printf '%s\n' 'dtoverlay=disable-wifi' 'dtoverlay=esp32-spi-ce1' | sudo tee -a /boot/firmware/config.txt
+printf '%s\n' 'dtoverlay=disable-wifi' 'dtoverlay=esp32-spi-ce1,max_frequency=20000000' | sudo tee -a /boot/firmware/config.txt
 ```
 
 `disable-wifi` switches off the broken onboard chip so it doesn't compete for
@@ -106,7 +107,7 @@ sudo reboot
 ```sh
 lsmod | grep esp32_spi
 sudo dmesg | grep esp32_spi          # "Chipset=ESP32-C3 ... detected over SPI"
-iw dev wlan0 info | grep txpower      # 8.00 dBm
+iw dev wlan0 info | grep txpower      # 13.00 dBm
 nmcli dev wifi connect "<SSID>" --ask
 ```
 
@@ -115,23 +116,58 @@ nmcli dev wifi connect "<SSID>" --ask
 **The Super Mini won't associate at full transmit power.** It authenticated,
 then dropped within ~1 s every time (`Drop DISCONNECT_EVENT for unexpected
 generation`, wpa_supplicant `auth_failures`, NetworkManager "could not be
-found"). Limiting the power to 8.5 dBm fixed it on the first attempt. This
-matches the widely reported antenna problem of ESP32-C3 Super Mini clones. The
-first boot connected at 20 dBm by luck; after a reboot it failed ~10 times in a
-row. The udev rule applies the limit whenever the interface appears (the driver
-supports `iw ... txpower limit`, not `fixed`). Firmware alternative:
-`CONFIG_ESP_PHY_MAX_WIFI_TX_POWER` in menuconfig.
+found"). Lowering the power fixed it on the first attempt. This matches the
+widely reported antenna problem of ESP32-C3 Super Mini clones. The first boot
+connected at 20 dBm by luck; after a reboot it failed ~10 times in a row. The
+driver supports `iw ... txpower limit`, not `fixed`. A sweep (fresh association
+plus 3 minutes of LAN traffic at each level, SPI at 10 MHz):
+
+| TX power | Associates | Down | Up |
+|---|---|---|---|
+| 8 dBm | yes | 0.50 MB/s | 0.48 MB/s |
+| 11 dBm | yes | 0.54 MB/s | 0.60 MB/s |
+| 13 dBm | yes | 0.56 MB/s | 0.54 MB/s |
+| 15 dBm | yes | 0.59 MB/s | 0.46 MB/s |
+| 17 dBm | yes | 0.47 MB/s | **0.10 MB/s** |
+| 20 dBm | **no** | | |
+
+The udev rule sets 13 dBm: louder than needed for association, well below
+where the board breaks down. Firmware alternative:
+`CONFIG_ESP_PHY_MAX_WIFI_TX_POWER` in menuconfig. Your board may differ; repeat
+the sweep if it misbehaves.
+
+**Pick the AP by measured signal.** With two access points on one SSID, the
+"stronger" one by NetworkManager's percentage was actually 11 dB weaker at the
+Pi (`iw dev wlan0 scan`: -71 vs -60 dBm). Pinning it made the C3 unable to
+associate. Check `signal:` in dBm before pinning a BSSID.
 
 **Power.** One laptop USB 2 port (~500 mA) powering the Zero W at full CPU
 (compiling the driver) plus the C3's transmit peaks (~350 mA) browned the Pi out
 once. Use a proper 5 V supply on the Pi's PWR port for heavy work; the USB port
 can stay connected to the laptop for gadget networking.
 
-**SPI clock.** The overlay caps the bus at 10 MHz (the driver asks for 30)
-because of the jumper wires and the shared OLED. 10 MHz gives ~5 Mbit/s of
-traffic. Short wires (<10 cm) with a ground next to SCLK may run 20-30 MHz:
-change `spi-max-frequency` (or `dtoverlay=esp32-spi-ce1,max_frequency=20000000`),
-reboot, and watch `dmesg` for checksum errors or resets.
+**SPI clock.** The overlay's default cap is 10 MHz (the driver asks for 30);
+the setup above raises it to 20 MHz with `max_frequency=20000000`. With ~15 cm
+jumper wires and the OLED on the same bus: 10 MHz ≈ 0.6 MB/s each way, 20 MHz
+≈ 0.9 MB/s down / 0.8 MB/s up, no checksum errors or resets in `dmesg`. The
+occasional Wi-Fi drops seen during testing happened at both clocks, so they
+were not caused by the bus. Shorter wires with a ground next to SCLK may
+reach 30 MHz. If a new clock might break Wi-Fi on a headless Pi, keep a way
+back (USB gadget networking, or a boot-time script that restores the old
+`config.txt` when Wi-Fi doesn't come up).
+
+**USB keyboard and USB networking on one port.** Raspberry Pi OS's USB
+gadget setup uses `dtoverlay=dwc2,dr_mode=peripheral`, so the Zero's data port
+can't host a keyboard. `dr_mode=otg` keeps gadget networking with a normal
+cable to a computer and switches to host mode with an OTG adapter (tested:
+gadget still enumerates in OTG mode). Power the Pi from the PWR port when it
+hosts devices.
+
+**Logs across resets.** Trixie keeps the journal in RAM only. The Zero W also
+has no undervoltage detection (`vcgencmd get_throttled` stays 0x0), so a
+brown-out leaves no trace. A persistent journal helps:
+`/etc/systemd/journald.conf.d/persistent.conf` with `[Journal]`
+`Storage=persistent` and `SystemMaxUse=50M`.
 
 **Framebuffer numbering.** With the onboard Wi-Fi disabled, the OLED came up as
 `fb0` instead of `fb1`; `fbcon=map:1` fell back to it, so the console stayed on
