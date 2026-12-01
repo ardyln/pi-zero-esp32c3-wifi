@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="1200" viewBox="0 0 1460 1200" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1460" height="1200" fill="#fff"/>
+<text x="40" y="44" font-size="24" font-weight="bold" fill="#222">ESP32-C3 Super Mini → Pi Zero W, as its Wi-Fi (ESP-Hosted, SPI)</text>
+<text x="40" y="72" font-size="15" fill="#555">Header from above, SD-card end at the top. Coloured = new ESP wire. Grey ring = OLED wire already there. 19 and 23 carry both.</text>
+<rect x="428" y="106" width="104" height="770" rx="6" fill="#2b2b2b"/>
+<text x="480" y="96" font-size="13" fill="#555" text-anchor="middle">▲ SD-card end</text>
+<rect x="453" y="123" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="460" y="134" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
+<text x="418" y="135" font-size="13" text-anchor="end" fill="#c62828">3.3V</text>
+<circle cx="500" cy="130" r="14" fill="#e53935" stroke="#000" stroke-width="2"/>
+<text x="500" y="134" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">2</text>
+<text x="542" y="135" font-size="13" fill="#c62828">5V</text>
+<text x="640" y="135" font-size="14" font-weight="bold" fill="#000">← ESP 5V (power)</text>
+<rect x="453" y="161" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="460" y="172" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">3</text>
+<text x="418" y="173" font-size="13" text-anchor="end" fill="#555">GPIO2</text>
+<rect x="493" y="161" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="500" y="172" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">4</text>
+<text x="542" y="173" font-size="13" fill="#c62828">5V</text>
+<rect x="453" y="199" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="460" y="210" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">5</text>
+<text x="418" y="211" font-size="13" text-anchor="end" fill="#555">GPIO3</text>
+<rect x="493" y="199" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="500" y="210" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">6</text>
+<text x="542" y="211" font-size="13" fill="#555">GND</text>
+<rect x="453" y="237" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="460" y="248" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">7</text>
+<text x="418" y="249" font-size="13" text-anchor="end" fill="#555">GPIO4</text>
+<rect x="493" y="237" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="500" y="248" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">8</text>
+<text x="542" y="249" font-size="13" fill="#555">GPIO14</text>
+<rect x="453" y="275" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="460" y="286" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">9</text>
+<text x="418" y="287" font-size="13" text-anchor="end" fill="#555">GND</text>
+<rect x="493" y="275" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="500" y="286" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">10</text>
+<text x="542" y="287" font-size="13" fill="#555">GPIO15</text>
+<rect x="453" y="313" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="460" y="324" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">11</text>
+<text x="418" y="325" font-size="13" text-anchor="end" fill="#555">GPIO17</text>
+<rect x="493" y="313" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="500" y="324" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">12</text>
+<text x="542" y="325" font-size="13" fill="#555">GPIO18</text>
+<circle cx="460" cy="358" r="13" fill="#e0e0e0" stroke="#9e9e9e" stroke-width="3"/>
+<text x="460" y="362" font-size="10" text-anchor="middle" fill="#000" font-weight="bold">13</text>
+<text x="418" y="363" font-size="13" text-anchor="end" fill="#555">GPIO27</text>
+<text x="320" y="363" font-size="14" text-anchor="end" font-weight="normal" fill="#888">OLED RST →</text>
+<rect x="493" y="351" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="500" y="362" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">14</text>
+<text x="542" y="363" font-size="13" fill="#555">GND</text>
+<circle cx="460" cy="396" r="14" fill="#2e9e44" stroke="#000" stroke-width="2"/>
+<text x="460" y="400" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">15</text>
+<text x="418" y="401" font-size="13" text-anchor="end" fill="#555">GPIO22</text>
+<text x="320" y="401" font-size="14" text-anchor="end" font-weight="bold" fill="#000">ESP GPIO3 (Handshake) →</text>
+<circle cx="500" cy="396" r="14" fill="#00acc1" stroke="#000" stroke-width="2"/>
+<text x="500" y="400" font-size="10" text-anchor="middle" fill="#000" font-weight="bold">16</text>
+<text x="542" y="401" font-size="13" fill="#555">GPIO23</text>
+<text x="640" y="401" font-size="14" font-weight="bold" fill="#000">← ESP GPIO4 (Data Ready)</text>
+<circle cx="460" cy="434" r="13" fill="#e0e0e0" stroke="#9e9e9e" stroke-width="3"/>
+<text x="460" y="438" font-size="10" text-anchor="middle" fill="#000" font-weight="bold">17</text>
+<text x="418" y="439" font-size="13" text-anchor="end" fill="#c62828">3.3V</text>
+<text x="320" y="439" font-size="14" text-anchor="end" font-weight="normal" fill="#888">OLED VCC →</text>
+<rect x="493" y="427" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="500" y="438" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">18</text>
+<text x="542" y="439" font-size="13" fill="#555">GPIO24</text>
+<circle cx="460" cy="472" r="14" fill="#1e63d6" stroke="#9e9e9e" stroke-width="5"/>
+<text x="460" y="476" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">19</text>
+<text x="418" y="477" font-size="13" text-anchor="end" fill="#555">GPIO10 MOSI</text>
+<text x="320" y="477" font-size="14" text-anchor="end" font-weight="bold" fill="#000">ESP GPIO7 (MOSI) + OLED DIN →</text>
+<circle cx="500" cy="472" r="13" fill="#e0e0e0" stroke="#9e9e9e" stroke-width="3"/>
+<text x="500" y="476" font-size="10" text-anchor="middle" fill="#000" font-weight="bold">20</text>
+<text x="542" y="477" font-size="13" fill="#555">GND</text>
+<text x="640" y="477" font-size="14" font-weight="normal" fill="#888">← OLED GND</text>
+<circle cx="460" cy="510" r="14" fill="#8e24aa" stroke="#000" stroke-width="2"/>
+<text x="460" y="514" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">21</text>
+<text x="418" y="515" font-size="13" text-anchor="end" fill="#555">GPIO9 MISO</text>
+<text x="320" y="515" font-size="14" text-anchor="end" font-weight="bold" fill="#000">ESP GPIO2 (MISO) →</text>
+<circle cx="500" cy="510" r="13" fill="#e0e0e0" stroke="#9e9e9e" stroke-width="3"/>
+<text x="500" y="514" font-size="10" text-anchor="middle" fill="#000" font-weight="bold">22</text>
+<text x="542" y="515" font-size="13" fill="#555">GPIO25</text>
+<text x="640" y="515" font-size="14" font-weight="normal" fill="#888">← OLED DC</text>
+<circle cx="460" cy="548" r="14" fill="#f9c623" stroke="#9e9e9e" stroke-width="5"/>
+<text x="460" y="552" font-size="10" text-anchor="middle" fill="#000" font-weight="bold">23</text>
+<text x="418" y="553" font-size="13" text-anchor="end" fill="#555">GPIO11 SCLK</text>
+<text x="320" y="553" font-size="14" text-anchor="end" font-weight="bold" fill="#000">ESP GPIO6 (SCLK) + OLED CLK →</text>
+<circle cx="500" cy="548" r="13" fill="#e0e0e0" stroke="#9e9e9e" stroke-width="3"/>
+<text x="500" y="552" font-size="10" text-anchor="middle" fill="#000" font-weight="bold">24</text>
+<text x="542" y="553" font-size="13" fill="#555">GPIO8 CE0</text>
+<text x="640" y="553" font-size="14" font-weight="normal" fill="#888">← OLED CS</text>
+<circle cx="460" cy="586" r="14" fill="#212121" stroke="#000" stroke-width="2"/>
+<text x="460" y="590" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">25</text>
+<text x="418" y="591" font-size="13" text-anchor="end" fill="#555">GND</text>
+<text x="320" y="591" font-size="14" text-anchor="end" font-weight="bold" fill="#000">ESP GND (ground) →</text>
+<circle cx="500" cy="586" r="14" fill="#fb8c00" stroke="#000" stroke-width="2"/>
+<text x="500" y="590" font-size="10" text-anchor="middle" fill="#000" font-weight="bold">26</text>
+<text x="542" y="591" font-size="13" fill="#555">GPIO7 CE1</text>
+<text x="640" y="591" font-size="14" font-weight="bold" fill="#000">← ESP GPIO10 (CS)</text>
+<rect x="453" y="617" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="460" y="628" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">27</text>
+<text x="418" y="629" font-size="13" text-anchor="end" fill="#555">ID_SD</text>
+<rect x="493" y="617" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="500" y="628" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">28</text>
+<text x="542" y="629" font-size="13" fill="#555">ID_SC</text>
+<rect x="453" y="655" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="460" y="666" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">29</text>
+<text x="418" y="667" font-size="13" text-anchor="end" fill="#555">GPIO5</text>
+<rect x="493" y="655" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="500" y="666" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">30</text>
+<text x="542" y="667" font-size="13" fill="#555">GND</text>
+<rect x="453" y="693" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="460" y="704" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">31</text>
+<text x="418" y="705" font-size="13" text-anchor="end" fill="#555">GPIO6</text>
+<rect x="493" y="693" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="500" y="704" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">32</text>
+<text x="542" y="705" font-size="13" fill="#555">GPIO12</text>
+<rect x="453" y="731" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="460" y="742" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">33</text>
+<text x="418" y="743" font-size="13" text-anchor="end" fill="#555">GPIO13</text>
+<rect x="493" y="731" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="500" y="742" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">34</text>
+<text x="542" y="743" font-size="13" fill="#555">GND</text>
+<rect x="453" y="769" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="460" y="780" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">35</text>
+<text x="418" y="781" font-size="13" text-anchor="end" fill="#555">GPIO19</text>
+<rect x="493" y="769" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="500" y="780" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">36</text>
+<text x="542" y="781" font-size="13" fill="#555">GPIO16</text>
+<rect x="453" y="807" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="460" y="818" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">37</text>
+<text x="418" y="819" font-size="13" text-anchor="end" fill="#555">GPIO26</text>
+<rect x="493" y="807" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="500" y="818" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">38</text>
+<text x="542" y="819" font-size="13" fill="#555">GPIO20</text>
+<rect x="453" y="845" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="460" y="856" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">39</text>
+<text x="418" y="857" font-size="13" text-anchor="end" fill="#555">GND</text>
+<rect x="493" y="845" width="14" height="14" fill="#c9a227" opacity="0.5"/>
+<text x="500" y="856" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">40</text>
+<text x="542" y="857" font-size="13" fill="#555">GPIO21</text>
+<text x="930" y="130" font-size="17" font-weight="bold" fill="#222">ESP32-C3 Super Mini</text>
+<text x="930" y="150" font-size="13" fill="#555">check the labels printed on your board</text>
+<circle cx="942" cy="185" r="10" fill="#e53935" stroke="#000" stroke-width="2"/>
+<text x="962" y="190" font-size="15" font-weight="bold" fill="#222">5V</text>
+<text x="1030" y="190" font-size="14" fill="#444">→ pin 2 (5V)</text>
+<circle cx="942" cy="219" r="10" fill="#212121" stroke="#000" stroke-width="2"/>
+<text x="962" y="224" font-size="15" font-weight="bold" fill="#222">GND</text>
+<text x="1030" y="224" font-size="14" fill="#444">→ pin 25 (GND)</text>
+<circle cx="942" cy="253" r="10" fill="#1e63d6" stroke="#000" stroke-width="2"/>
+<text x="962" y="258" font-size="15" font-weight="bold" fill="#222">GPIO7</text>
+<text x="1030" y="258" font-size="14" fill="#444">→ pin 19 MOSI *</text>
+<circle cx="942" cy="287" r="10" fill="#8e24aa" stroke="#000" stroke-width="2"/>
+<text x="962" y="292" font-size="15" font-weight="bold" fill="#222">GPIO2</text>
+<text x="1030" y="292" font-size="14" fill="#444">→ pin 21 MISO</text>
+<circle cx="942" cy="321" r="10" fill="#f9c623" stroke="#000" stroke-width="2"/>
+<text x="962" y="326" font-size="15" font-weight="bold" fill="#222">GPIO6</text>
+<text x="1030" y="326" font-size="14" fill="#444">→ pin 23 SCLK *</text>
+<circle cx="942" cy="355" r="10" fill="#fb8c00" stroke="#000" stroke-width="2"/>
+<text x="962" y="360" font-size="15" font-weight="bold" fill="#222">GPIO10</text>
+<text x="1030" y="360" font-size="14" fill="#444">→ pin 26 CE1</text>
+<circle cx="942" cy="389" r="10" fill="#2e9e44" stroke="#000" stroke-width="2"/>
+<text x="962" y="394" font-size="15" font-weight="bold" fill="#222">GPIO3</text>
+<text x="1030" y="394" font-size="14" fill="#444">→ pin 15 Handshake</text>
+<circle cx="942" cy="423" r="10" fill="#00acc1" stroke="#000" stroke-width="2"/>
+<text x="962" y="428" font-size="15" font-weight="bold" fill="#222">GPIO4</text>
+<text x="1030" y="428" font-size="14" fill="#444">→ pin 16 Data Ready</text>
+<text x="930" y="490" font-size="13" fill="#333">* 19 and 23 already hold the OLED's DIN and CLK:</text>
+<text x="930" y="512" font-size="13" fill="#333">  join both wires on a breadboard row, one wire to the pin.</text>
+<text x="930" y="534" font-size="13" fill="#333">Optional: 10 kΩ from ESP GPIO10 to ESP 3V3 (CS pull-up).</text>
+<text x="930" y="556" font-size="13" fill="#333">ESP has no EN/reset pin out: none needed (in-band reboot).</text>
+<text x="930" y="578" font-size="13" fill="#333">Power the ESP from 5V (pin 2), not from the Pi's 3.3V.</text>
+<text x="930" y="600" font-size="13" fill="#333">All signals are 3.3 V on both boards: no level shifter.</text>
+<text x="930" y="626" font-size="16" font-weight="bold" fill="#222">Your board, chip side up, USB-C at the top</text>
+<rect x="1000" y="660" width="190" height="330" rx="10" fill="#1b1b1b"/>
+<rect x="1060" y="640" width="70" height="46" rx="8" fill="#bdbdbd" stroke="#777"/>
+<text x="1095" y="668" font-size="12" text-anchor="middle" fill="#333">USB-C</text>
+<rect x="1060" y="790" width="70" height="70" fill="#333" stroke="#555"/>
+<text x="1095" y="830" font-size="11" text-anchor="middle" fill="#aaa">C3 chip</text>
+<circle cx="1014" cy="710" r="9" fill="#c9a227" stroke="#000" stroke-width="0"/>
+<text x="988" y="715" font-size="14" text-anchor="end" font-weight="normal" fill="#999">GPIO5</text>
+<circle cx="1176" cy="710" r="9" fill="#e53935" stroke="#000" stroke-width="2"/>
+<text x="1202" y="715" font-size="14" text-anchor="start" font-weight="bold" fill="#000">5V → Pi 2</text>
+<circle cx="1014" cy="746" r="9" fill="#f9c623" stroke="#000" stroke-width="2"/>
+<text x="988" y="751" font-size="14" text-anchor="end" font-weight="bold" fill="#000">Pi 23 ← GPIO6</text>
+<circle cx="1176" cy="746" r="9" fill="#212121" stroke="#000" stroke-width="2"/>
+<text x="1202" y="751" font-size="14" text-anchor="start" font-weight="bold" fill="#000">GND → Pi 25</text>
+<circle cx="1014" cy="782" r="9" fill="#1e63d6" stroke="#000" stroke-width="2"/>
+<text x="988" y="787" font-size="14" text-anchor="end" font-weight="bold" fill="#000">Pi 19 ← GPIO7</text>
+<circle cx="1176" cy="782" r="9" fill="#c9a227" stroke="#000" stroke-width="0"/>
+<text x="1202" y="787" font-size="14" text-anchor="start" font-weight="normal" fill="#999">3V3</text>
+<circle cx="1014" cy="818" r="9" fill="#c9a227" stroke="#000" stroke-width="0"/>
+<text x="988" y="823" font-size="14" text-anchor="end" font-weight="normal" fill="#999">GPIO8</text>
+<circle cx="1176" cy="818" r="9" fill="#00acc1" stroke="#000" stroke-width="2"/>
+<text x="1202" y="823" font-size="14" text-anchor="start" font-weight="bold" fill="#000">GPIO4 → Pi 16</text>
+<circle cx="1014" cy="854" r="9" fill="#c9a227" stroke="#000" stroke-width="0"/>
+<text x="988" y="859" font-size="14" text-anchor="end" font-weight="normal" fill="#999">GPIO9</text>
+<circle cx="1176" cy="854" r="9" fill="#2e9e44" stroke="#000" stroke-width="2"/>
+<text x="1202" y="859" font-size="14" text-anchor="start" font-weight="bold" fill="#000">GPIO3 → Pi 15</text>
+<circle cx="1014" cy="890" r="9" fill="#fb8c00" stroke="#000" stroke-width="2"/>
+<text x="988" y="895" font-size="14" text-anchor="end" font-weight="bold" fill="#000">Pi 26 ← GPIO10</text>
+<circle cx="1176" cy="890" r="9" fill="#8e24aa" stroke="#000" stroke-width="2"/>
+<text x="1202" y="895" font-size="14" text-anchor="start" font-weight="bold" fill="#000">GPIO2 → Pi 21</text>
+<circle cx="1014" cy="926" r="9" fill="#c9a227" stroke="#000" stroke-width="0"/>
+<text x="988" y="931" font-size="14" text-anchor="end" font-weight="normal" fill="#999">GPIO20</text>
+<circle cx="1176" cy="926" r="9" fill="#c9a227" stroke="#000" stroke-width="0"/>
+<text x="1202" y="931" font-size="14" text-anchor="start" font-weight="normal" fill="#999">GPIO1</text>
+<circle cx="1014" cy="962" r="9" fill="#c9a227" stroke="#000" stroke-width="0"/>
+<text x="988" y="967" font-size="14" text-anchor="end" font-weight="normal" fill="#999">GPIO21</text>
+<circle cx="1176" cy="962" r="9" fill="#c9a227" stroke="#000" stroke-width="0"/>
+<text x="1202" y="967" font-size="14" text-anchor="start" font-weight="normal" fill="#999">GPIO0</text>
+<text x="860" y="1020" font-size="13" fill="#c62828">Ignore the board’s own MISO/MOSI/SCK labels (GPIO9/10/8): ESP-Hosted uses</text>
+<text x="860" y="1040" font-size="13" fill="#c62828">GPIO2/7/6 + CS GPIO10 as above. GPIO8 = LED, GPIO9 = BOOT button: leave free.</text>
+</svg>
